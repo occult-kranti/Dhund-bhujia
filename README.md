@@ -26,7 +26,7 @@ This is a casual leaderboard. The server enforces score bounds and replay limits
 - `worker/` contains the leaderboard service and the real game route plus a standalone Worker build. Run `node worker/build.mjs` to generate `build/index.js`. The hosted game uses a D1 binding named DB and the migration under `drizzle/`. When using a separate domain, configure your own game URL and allowed origins in the client and server.
 - `android/` contains the Android app, resource compiler, build instructions and tests. [Build instructions](android/README.md). Requires Android 8 or newer with an updated WebView. The release build has an offline copy of the game and requests internet access for rankings.
 - `docs/index.html` is the Pages launch page. It links directly to the hosted game.
-- With Node 24, run `npm test` and `node tests/bhujia.mjs` for game and in-memory leaderboard tests.
+- With Node 24, run `npm test` and `node tests/bhujia.mjs` for game and in-memory leaderboard tests. Run `node worker/build.mjs && node tests/game-route.mjs` to check the versioned web assets, guest flow and Android cross-origin response headers. When releasing new game files, bump the asset path in `worker/bhujia-route.js` and the Android version together.
 
 ## Screens
 
