@@ -27,10 +27,13 @@ jobs:
           avd="$ANDROID_AVD_HOME/Dhund.avd"
           echo no | avdmanager create avd --force --name Dhund --package "$image" --device pixel_5 --path "$avd"
           test -s "$avd/config.ini"
+          # Keep the original phone aspect ratio while limiting work on the software GPU.
+          sed -i -E '/^hw.lcd.(width|height|density)[ ]*=/d' "$avd/config.ini"
+          printf '\nhw.lcd.width=720\nhw.lcd.height=1560\nhw.lcd.density=300\n' >> "$avd/config.ini"
           printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-35\n' "$avd" > "$ANDROID_AVD_HOME/Dhund.ini"
           emulator -list-avds | grep -Fx Dhund
           adb start-server
-          emulator -avd Dhund -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader -accel on >android/out/smoke/boot.log 2>&1 &
+          emulator -avd Dhund -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader -feature -Vulkan -memory 3072 -accel on >android/out/smoke/boot.log 2>&1 &
           emulator_pid=$!
           trap 'tail -26 android/out/smoke/boot.log; adb emu kill || true' EXIT
           sleep 5

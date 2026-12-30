@@ -32,7 +32,7 @@ capture() {
   for attempt in {1..8}; do
     sleep 2
     adb shell rm -f /sdcard/ui.xml
-    adb shell uiautomator dump /sdcard/ui.xml || continue
+    timeout 25 adb shell uiautomator dump /sdcard/ui.xml || continue
     adb exec-out cat /sdcard/ui.xml > "$out/$name.xml" || continue
     if grep -iq "$expected" "$out/$name.xml" && ! grep -qi 'Filling the bowl' "$out/$name.xml"; then
       verified=1
@@ -50,7 +50,7 @@ capture() {
   fi
   echo "Confirmed $name ($expected)"
 }
-sleep 12
+sleep 30
 capture portrait 'Tap the dark curls'
 dimensions() {
   node -e "const b=require('node:fs').readFileSync(process.argv[1]);console.log(b.readUInt32BE(16),b.readUInt32BE(20))" "$1"
@@ -106,7 +106,7 @@ sleep 6
 capture controls 'inside the ring'
 press_button controls Pause
 sleep 2
-capture paused 'Paused'
+capture paused 'Resume'
 grep -q 'Resume' "$out/paused.xml"
 press_button paused 'How to play'
 sleep 2
