@@ -34,3 +34,17 @@ This is a casual leaderboard. The server enforces score bounds and replay limits
 
 The portrait screenshot is from a phone-sized browser viewport. The signed package was checked for asset integrity, signatures and Android activity routing. Real phone testing is still recommended before distribution through a store.
 
+
+## Rebuilding the levels
+
+The starting poses before the last physics pass are preserved in `tools/starting-bowls.tar.gz`. To reproduce both versions of every bowl in a temporary folder, run the following in the repository root with Node 24.
+
+```sh
+work=$(mktemp -d)
+mkdir "$work/start"
+tar -xzf tools/starting-bowls.tar.gz -C "$work/start"
+node tools/progression.mjs "$work/start" "$work/settled"
+diff -qr dist/bowls "$work/settled"
+```
+
+The replay checks mean visibility, depth and height at each stage. In level 1 every curl must be collectible immediately. In level 3 at least one spiral starts below the 50% exposure needed to collect it.
