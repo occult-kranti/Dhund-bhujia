@@ -58,6 +58,32 @@ dimensions() {
 read -r pw ph <<< "$(dimensions "$out/portrait.png")"
 echo "Portrait $pw x $ph"
 ((pw < ph))
+# Tap the actual visible Android accessibility bounds for each control.
+press_button() {
+  local xy
+  xy=$(python3 - "$out/$1.xml" "$2" <<'PYBUTTON'
+import sys, xml.etree.ElementTree as ET, re
+for node in ET.parse(sys.argv[1]).iter('node'):
+    if sys.argv[2] in (node.get("text"),node.get("content-desc")):
+        left,top,right,bottom=map(int,re.findall(r'-?\d+',node.get("bounds")))
+        print((left+right)//2,(top+bottom)//2)
+        break
+else:
+    sys.exit("Control missing: "+sys.argv[2])
+PYBUTTON
+)
+  echo "Tapping $2 at $xy"
+  adb shell input tap $xy
+}
+# Exercise dialogs while the portrait layout has room for all controls.
+press_button portrait Pause
+capture paused 'Resume'
+press_button paused 'How to play'
+capture help 'Match the shape'
+press_button help 'Close'
+capture menu 'Resume'
+press_button menu 'Resume'
+capture resumed 'Tap the dark curls'
 # Use the active screen dimensions to sweep across the food.
 read -r w h <<< "$(adb shell wm size | tail -1 | grep -oE '[0-9]+x[0-9]+' | tr 'x' ' ')"
 adb shell input swipe $((w*3/10)) $((h/2)) $((w*7/10)) $((h/2)) 660
@@ -78,40 +104,10 @@ fi
 echo "Landscape $lw x $lh"
 ((lw > lh))
 grep -q "Tap the dark curls" "$out/landscape.xml"
-# Tap the actual visible Android accessibility bounds for each control.
-press_button() {
-  local xy
-  xy=$(python3 - "$out/$1.xml" "$2" <<'PYBUTTON'
-import sys, xml.etree.ElementTree as ET, re
-for node in ET.parse(sys.argv[1]).iter('node'):
-    if sys.argv[2] in (node.get("text"),node.get("content-desc")):
-        left,top,right,bottom=map(int,re.findall(r'-?\d+',node.get("bounds")))
-        print((left+right)//2,(top+bottom)//2)
-        break
-else:
-    sys.exit("Control missing: "+sys.argv[2])
-PYBUTTON
-)
-  echo "Tapping $2 at $xy"
-  adb shell input tap $xy
-}
 press_button landscape Hint
 sleep 3
 capture hint 'inside the ring'
 grep -qi 'inside the ring' "$out/hint.xml"
-# Return to portrait for the menu so its bottom actions are all on screen.
-adb shell wm size reset
-adb shell wm user-rotation lock 0
-sleep 6
-capture controls 'inside the ring'
-press_button controls Pause
-sleep 2
-capture paused 'Resume'
-grep -q 'Resume' "$out/paused.xml"
-press_button paused 'How to play'
-sleep 2
-capture help 'Match the shape'
-grep -qi 'Match the shape' "$out/help.xml"
 adb logcat -d -b crash > "$out/crashes.txt"
 if grep -q "$pkg" "$out/crashes.txt"; then exit 1; fi
 adb shell am force-stop "$pkg"
