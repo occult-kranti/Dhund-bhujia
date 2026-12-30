@@ -26,11 +26,27 @@ This is a casual leaderboard. The server enforces score bounds and replay limits
 - `worker/` contains the leaderboard service and the real game route plus a standalone Worker build. Run `node worker/build.mjs` to generate `build/index.js`. The hosted game uses a D1 binding named DB and the migration under `drizzle/`. When using a separate domain, configure your own game URL and allowed origins in the client and server.
 - `android/` contains the Android app, resource compiler, build instructions and tests. [Build instructions](android/README.md). Requires Android 8 or newer with an updated WebView. The release build has an offline copy of the game and requests internet access for rankings.
 - `docs/index.html` is the Pages launch page. It links directly to the hosted game.
-- With Node 24, run `npm test` and `node tests/bhujia.mjs` for game and in-memory leaderboard tests.
+- With Node 24, run `npm test` and `node tests/bhujia.mjs` for game and in-memory leaderboard tests. Run `node worker/build.mjs && node tests/game-route.mjs` to check the versioned web assets, guest flow and Android cross-origin response headers. When releasing new game files, bump the asset path in `worker/bhujia-route.js` and the Android version together.
 
 ## Screens
 
-[Portrait gameplay](screenshots/Dhund-Bhujia-Mobile.jpg) · [World leaderboard](screenshots/Dhund-Bhujia-Ranks.jpg) · [Website directory](screenshots/Dhund-Bhujia-Directory.jpg)
+[Launch page](screenshots/Website.jpg) · [Mobile website](screenshots/Mobile-Website.jpg) · [Mobile browser](screenshots/Dhund-Bhujia-Mobile.jpg) · [World leaderboard](screenshots/Dhund-Bhujia-Ranks.jpg) · [Website directory](screenshots/Dhund-Bhujia-Directory.jpg)
 
-The portrait screenshot is from a phone-sized browser viewport. The signed package was checked for asset integrity, signatures and Android activity routing. Real phone testing is still recommended before distribution through a store.
+The mobile browser capture shows level 2 at 412 × 885. The Android images below come from the signed release running offline on an Android 15 emulator. The launch page links straight to the public game. Real phone testing is still recommended for sensor tilt, touch latency and thermal performance before distribution through a store.
 
+[Android before swiping](screenshots/Dhund-Bhujia-Android-Portrait.png) · [After swiping](screenshots/Dhund-Bhujia-Android-Swipe.png) · [Landscape hint](screenshots/Dhund-Bhujia-Android-Landscape.png)
+
+
+## Rebuilding the levels
+
+The starting poses before the last physics pass are preserved in `tools/starting-bowls.tar.gz`. To reproduce both versions of every bowl in a temporary folder, run the following in the repository root with Node 24.
+
+```sh
+work=$(mktemp -d)
+mkdir "$work/start"
+tar -xzf tools/starting-bowls.tar.gz -C "$work/start"
+node tools/progression.mjs "$work/start" "$work/settled"
+diff -qr dist/bowls "$work/settled"
+```
+
+The replay checks mean visibility, depth and height at each stage. In level 1 every curl must be collectible immediately. In level 3 at least one spiral starts below the 50% exposure needed to collect it.

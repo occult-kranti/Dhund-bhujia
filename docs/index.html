@@ -1,14 +1,71 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dhund Bhujia · Occult Kranti</title>
+<base href="../">
 <link rel="canonical" href="https://occultkranti.com/dhundbhujia/">
-<meta name="description" content="Find hidden sev in twelve 3D bowls of aloo bhujia. Swipe, tilt and explore the daily world leaderboard.">
-<style>body{margin:0;background:#07433d;color:#fff5de;font:1.2rem/1.5 system-ui;display:grid;place-items:center;min-height:100svh}main{max-width:31rem;text-align:center;padding:2rem}h1{font: bold clamp(2.5rem,9vw,4.4rem)/1 Georgia;color:#ffe0a0}a{display:inline-block;font-weight:bold;color:#fff1cd;margin:.65rem}a:first-of-type{background:#ffcf5d;color:#3a210a;border-radius:1rem;padding:.8rem 1.6rem}</style>
+<link rel="icon" href="dist/assets/icon.svg">
+<meta name="theme-color" content="#073b36">
+<meta name="description" content="Find hidden sev in a 3D bowl of aloo bhujia. Play all twelve levels in your browser or download the Android game.">
+<meta property="og:image" content="https://occult-kranti.github.io/Dhund-bhujia/screenshots/Dhund-Bhujia-Web.jpg">
+<style>
+@font-face{font-family:Fraunces;src:url(dist/assets/fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Nunito;src:url(dist/assets/nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font:600 1.15rem/1.48 Nunito,system-ui,sans-serif;background:radial-gradient(ellipse at 72% 38%,#166656,#06423b 58%,#042e2d);color:#fff2d1;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #ffdb7a;outline-offset:6px}
+nav,main,footer{width:min(89%,72rem);margin:auto}
+nav,footer{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 0;gap:1rem;font-size:1rem}
+nav{border-bottom:1px solid #ffe49855}
+nav a:first-child{display:flex;align-items:center;gap:.67rem;font-weight:900;text-decoration:none;letter-spacing:.12em;font-size:.92rem}
+nav a:last-child{color:#ffd27e;font-weight:800}
+main{display:grid;grid-template-columns:48% 1fr;align-items:center;gap:4%;padding:3rem 0}
+h1{font:850 clamp(4.8rem,8.5vw,8rem)/.9 Fraunces,Georgia,serif;letter-spacing:-.065em;margin:0 0 1.6rem;color:#fff1bf;text-shadow:0 .04em #91502b,0 .07em .16em #032622}
+h1 span{display:block;color:#ffd06e}
+p{font-size:clamp(1.15rem,1.63vw,1.45rem);max-width:24em;margin:0 0 1.8rem;text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.actions a{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3.6rem;text-decoration:none;font-weight:900;font-size:1.17rem;border-radius:1rem;padding:.7rem 1.25rem;border:1px solid #ffd178;box-shadow:0 4px 0 #002e27}
+.actions a:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.actions a:first-child{background:linear-gradient(#ffe89b,#ffbd39);color:#47270e;box-shadow:inset 0 0 0 3px #ffe4a1,0 4px 0 #ad5b14,0 8px 13px #001d1b99}
+.actions a:last-child{background:#064138}
+.actions svg{height:1.15rem;width:1.15rem;fill:currentColor}
+small{display:block;font-size:1rem;margin:1.2rem 0 0;color:#fbda95}
+.bowl{position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:center 51.6%/195% auto no-repeat url(screenshots/Dhund-Bhujia-Web.jpg);box-shadow:0 25px 45px #001e1b99}
+.bowl:before,.bowl:after{content:'';position:absolute;inset:-3%;border:1px solid #ffdf9655;border-radius:50%;pointer-events:none}
+.bowl:after{inset:-5.4%;border:3px dotted #ffc76277}
+footer{border-top:1px solid #ffe49855}
+footer strong{color:#ffda85}
+@media(max-width:850px){
+ main{grid-template-columns:1fr;gap:0;text-align:center;padding:2rem 0 1.6rem}
+ .bowl{grid-row:1;width:min(55vw,34svh,22rem);margin:0 auto 1.75rem}
+ h1{font-size:clamp(2.35rem,10.6vw,4.75rem);margin:0 0 1rem}
+ h1 span{display:inline}
+ .actions{justify-content:center}
+ p{margin:0 auto 1.3rem}
+ footer{flex-direction:column;text-align:center;gap:.55rem;padding:1rem 0}
+ nav{font-size:.94rem;padding:1rem 0}
+ nav a:first-child{font-size:.79rem;gap:.4rem}
+ .actions a{flex:1 1 13rem;max-width:19rem;min-height:3.3rem}
+}
+</style>
 </head>
-<body><main>OCCULT KRANTI<h1>Dhund Bhujia</h1>
-<p>Find the sev in a bowl of aloo bhujia. Swipe to uncover it, tilt the bowl and try all 12 levels.</p>
-<a href="https://occultkranti.com/dhundbhujia/">Play Dhund Bhujia</a><br>
-<a href="https://github.com/occult-kranti/Dhund-bhujia/raw/refs/heads/main/releases/Dhund-Bhujia.apk">Download the Android APK</a>
-</main></body></html>
+<body>
+<nav><a href="https://occultkranti.com/"><img src="dist/assets/icon.svg" width="34" height="34" alt="">OCCULT KRANTI</a><a href="https://github.com/occult-kranti/Dhund-bhujia">Source code</a></nav>
+<main>
+<section>
+<h1>Dhund <span>Bhujia</span></h1>
+<p>Can you spot three curls in a bowl of aloo bhujia? Tap a match, swipe to uncover more, or tilt the bowl to move the pile.</p>
+<div class="actions">
+<a href="https://occultkranti.com/dhundbhujia/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3Q4 1 6 2L22 11Q24 12 22 13L6 22Q4 23 4 21Z"/></svg>Play now</a>
+<a href="https://github.com/occult-kranti/Dhund-bhujia/raw/refs/heads/main/releases/Dhund-Bhujia.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Android APK</a>
+</div>
+<small>Android 8+ · 4 MB · Version 1.0.1</small>
+</section>
+<a class="bowl" aria-label="Play Dhund Bhujia in your browser" href="https://occultkranti.com/dhundbhujia/"></a>
+</main>
+<footer><span><strong>12 levels</strong> · Play at your own pace</span><span>Daily world rankings reset at <strong>midnight UTC</strong></span></footer>
+</body>
+</html>

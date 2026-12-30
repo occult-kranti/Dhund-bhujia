@@ -18,18 +18,28 @@ async function serveDhund(req,env,u,excessive,send,redirect){
  }
  if(!read)return send('',405,'text/plain',{Allow:'GET, HEAD'})
  if(p==='/dhundbhujia'||p===base+'index.html')return redirect(base,308)
- const path=p===base?base+'index.html':p
+ // Keep the public address stable. A fresh entry URL also versions relative
+ // module imports, the physics worker and its data on returning devices.
+ const release='v1.0.1/', tagged=p.startsWith(base+release)
+ const path=p===base?base+'index.html':tagged?base+p.slice((base+release).length):p
+ if(tagged && path.endsWith('.html'))return send('Not found',404)
  if(!Object.hasOwn(assets,path))return send('Not found',404)
  const [mime,encoded]=assets[path]
  const policy="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://occultkranti.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; frame-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
- const extra={'Content-Security-Policy':policy,'Cache-Control':path.endsWith('.html')?'no-cache':path.includes('/lib/')?'public, max-age=86400':'public, max-age=300, must-revalidate'}
+ const extra={'Content-Security-Policy':policy,'Cache-Control':path.endsWith('.html')?'no-store':path.includes('/lib/')?'public, max-age=86400':'public, max-age=300, must-revalidate'}
  // Avoid the transient boxed-character array otherwise needed by the 2 MB
  // physics runtime on an isolate's cold start.
- if(method==='GET'&&!buffers.has(path)){
+ const cacheKey=tagged&&path===base+'food.js'?p:path
+ if(method==='GET'&&!buffers.has(cacheKey)){
   const decoded=atob(encoded),buf=new Uint8Array(decoded.length)
   for(let n=0;n<decoded.length;n++)buf[n]=decoded.charCodeAt(n)
-  buffers.set(path,buf)
+  if(p===base || cacheKey!==path){
+   const source=new TextDecoder().decode(buf)
+   const code=p===base ? source.replaceAll('href="./','href="./'+release).replaceAll('href="assets/','href="'+release+'assets/').replace('src="game.js"','src="'+release+'game.js"')
+                       : source.replace('fetch(file)', 'fetch(new URL(file,import.meta.url))')
+   buffers.set(cacheKey,new TextEncoder().encode(code))
+  } else buffers.set(cacheKey,buf)
  }
- return send(buffers.get(path),200,mime,extra)
+ return send(buffers.get(cacheKey),200,mime,extra)
 }
 
