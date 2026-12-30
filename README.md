@@ -30,7 +30,7 @@ This is a casual leaderboard. The server enforces score bounds and replay limits
 
 ## Screens
 
-[Portrait gameplay](screenshots/Dhund-Bhujia-Mobile.jpg) · [World leaderboard](screenshots/Dhund-Bhujia-Ranks.jpg) · [Website directory](screenshots/Dhund-Bhujia-Directory.jpg)
+[Launch page](screenshots/Website.jpg) · [Mobile website](screenshots/Mobile-Website.jpg) · [Portrait gameplay](screenshots/Dhund-Bhujia-Mobile.jpg) · [World leaderboard](screenshots/Dhund-Bhujia-Ranks.jpg) · [Website directory](screenshots/Dhund-Bhujia-Directory.jpg)
 
 The portrait screenshot is from a phone-sized browser viewport. The signed package was checked for asset integrity, signatures and Android activity routing. Real phone testing is still recommended before distribution through a store.
 

@@ -24,3 +24,7 @@ Install the APK on both an older supported device and a current phone. Check off
 
 
 The optional JVM routing tests use the Android framework classes in the Maven artifact org.robolectric:android-all:15-robolectric-12650502. Pass the downloaded JAR path to `bash verify-routing.sh` to run all 21 checks for URI routing, MIME support and browser compatibility. This runs no emulator.
+
+## Emulator checks
+
+With an isolated Android emulator selected in adb, run `bash android/smoke-test.sh` to install the signed APK, disable Wi-Fi and mobile data on that emulator, capture portrait and post-swipe screens, then rotate to landscape. Use a disposable emulator because the script changes its orientation and connectivity. The GitHub check runs on pushes to the `android-verification` branch that change the APK, test or workflow. The check reads the release package, requires no signing credentials and keeps its screenshots and logs for three days. Review the images for rendering quality as the check itself asserts only the checksum, installation, foreground activity and absence of app crashes.
