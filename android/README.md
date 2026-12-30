@@ -28,3 +28,5 @@ The optional JVM routing tests use the Android framework classes in the Maven ar
 ## Emulator checks
 
 With an isolated Android emulator selected in adb, run `bash android/smoke-test.sh` to install the signed APK, disable Wi-Fi and mobile data on that emulator, capture portrait and post-swipe screens, then rotate to landscape. Use a disposable emulator because the script changes its orientation and connectivity. The GitHub check runs on pushes to the `android-verification` branch that change the APK, test or workflow. The check reads the release package, requires no signing credentials and keeps its screenshots and logs for three days. Review the images for rendering quality as the check itself asserts only the checksum, installation, foreground activity and absence of app crashes.
+
+Run `bash android/lifecycle/run.sh` from the repository root with Java 21, Python 3, curl and unzip to test the signed APK in Robolectric in portrait and landscape. The first run downloads the dependencies and verifies the checksums. To use a prefilled folder instead, set ROBOLECTRIC_JARS to its absolute path.

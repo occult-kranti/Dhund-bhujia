@@ -14,3 +14,4 @@ android/out/
 build/
 .DS_Store
 
+android/lifecycle/lib/

@@ -18,25 +18,32 @@ adb install -r releases/Dhund-Bhujia.apk
 adb shell dumpsys package "$pkg" | grep -E 'versionName|versionCode'
 adb shell am start -W -n "$pkg/.GameActivity"
 capture() {
-  adb exec-out screencap -p > "$out/$1.png"
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null || true
-  adb exec-out cat /sdcard/ui.xml > "$out/$1.xml" || true
-  adb shell dumpsys activity activities > "$out/$1.txt"
-  grep -E 'ResumedActivity|topResumedActivity|mResumedActivity' "$out/$1.txt" | grep "$pkg"
-}
-ready=0
-for attempt in {1..10}; do
-  sleep 4
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null || continue
-  adb exec-out cat /sdcard/ui.xml > "$out/ready.xml"
-  if grep -q 'Tap the dark curls' "$out/ready.xml" && ! grep -q 'Filling the bowl' "$out/ready.xml"; then
-    ready=1
-    break
+  local name="$1" expected="$2" verified=0
+  # WebView accessibility can briefly have no root during a dialog transition.
+  # Never treat an old dump left on the emulator as a fresh assertion.
+  for attempt in {1..8}; do
+    sleep 2
+    adb shell rm -f /sdcard/ui.xml
+    adb shell uiautomator dump /sdcard/ui.xml || continue
+    adb exec-out cat /sdcard/ui.xml > "$out/$name.xml" || continue
+    if grep -iq "$expected" "$out/$name.xml" && ! grep -qi 'Filling the bowl' "$out/$name.xml"; then
+      verified=1
+      break
+    fi
+  done
+  sleep 3
+  adb exec-out screencap -p > "$out/$name.png"
+  adb shell dumpsys activity activities > "$out/$name.txt"
+  grep -E 'ResumedActivity|topResumedActivity|mResumedActivity' "$out/$name.txt" | grep "$pkg"
+  if [[ "$verified" != 1 ]]; then
+    echo "Could not confirm $name ($expected)"
+    adb logcat -d -b crash > "$out/crashes.txt"
+    exit 1
   fi
-done
-sleep 7
-capture portrait
-[[ "$ready" == 1 ]]
+  echo "Confirmed $name ($expected)"
+}
+sleep 12
+capture portrait 'Tap the dark curls'
 dimensions() {
   node -e "const b=require('node:fs').readFileSync(process.argv[1]);console.log(b.readUInt32BE(16),b.readUInt32BE(20))" "$1"
 }
@@ -47,17 +54,17 @@ echo "Portrait $pw x $ph"
 read -r w h <<< "$(adb shell wm size | tail -1 | grep -oE '[0-9]+x[0-9]+' | tr 'x' ' ')"
 adb shell input swipe $((w*3/10)) $((h/2)) $((w*7/10)) $((h/2)) 660
 sleep 12
-capture sifted
+capture sifted 'Tap the dark curls'
 adb shell wm user-rotation lock 1
 sleep 10
-capture landscape
+capture landscape 'Tap the dark curls'
 read -r lw lh <<< "$(dimensions "$out/landscape.png")"
 if ((lw <= lh)); then
   echo 'Switching the emulator display to landscape bounds'
   adb shell wm user-rotation lock 0
   adb shell wm size "${ph}x${pw}"
   sleep 12
-  capture landscape
+  capture landscape 'Tap the dark curls'
   read -r lw lh <<< "$(dimensions "$out/landscape.png")"
 fi
 echo "Landscape $lw x $lh"
@@ -81,16 +88,16 @@ PYBUTTON
 }
 press_button landscape Hint
 sleep 3
-capture hint
+capture hint 'inside the ring'
 grep -qi 'inside the ring' "$out/hint.xml"
 press_button hint Pause
 sleep 2
-capture paused
+capture paused 'Resume'
 grep -q 'Resume' "$out/paused.xml"
 press_button paused 'How to play'
 sleep 2
-capture help
-grep -q 'Got it' "$out/help.xml"
+capture help 'How to play'
+grep -qi 'Match the shape' "$out/help.xml"
 adb logcat -d -b crash > "$out/crashes.txt"
 if grep -q "$pkg" "$out/crashes.txt"; then exit 1; fi
 adb shell am force-stop "$pkg"
