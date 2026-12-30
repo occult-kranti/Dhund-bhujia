@@ -1,0 +1,16 @@
+node_modules/
+.wrangler/
+*.jks
+*.p12
+*.pass
+*.password
+.env*
+*.keystore
+android/private/
+android/tools/
+android/emulator/
+android/out/
+.godot/
+build/
+.DS_Store
+

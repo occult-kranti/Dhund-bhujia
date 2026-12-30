@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dhund Bhujia • Find the Bhujia Sev</title>
+<meta name="theme-color" content="#073c38">
+<meta name="description" content="Find the curly bhujia sev in a bowl of aloo bhujia. A crunchy, twelve-level hidden object game.">
+<link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+<link rel="preload" as="image" href="assets/brass.webp">
+<link rel="preload" as="font" href="assets/fraunces.woff2" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="./lib/rapier.js">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./daily.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<defs>
+ <linearGradient id="honey" x2=".3" y2="1"><stop stop-color="#fff697"/><stop offset=".44" stop-color="#ffcf21"/><stop offset="1" stop-color="#ff8900"/></linearGradient>
+ <linearGradient id="juicy" x2=".2" y2=".92"><stop stop-color="#ff876a"/><stop offset=".34" stop-color="#ff413b"/><stop offset=".77" stop-color="#ec1521"/><stop offset="1" stop-color="#ae0914"/></linearGradient>
+ <symbol id="heart" viewBox="0 0 48 44">
+  <path d="M24 41C21 39 2 26 2 14 2 1 17-2 24 9 31-2 46 1 46 14c0 12-19 25-22 27Z" fill="#8f150e" stroke="#501616" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M24 38C17 34 3 23 3 13a11 11 0 0 1 21-3 11 11 0 0 1 21 3c0 10-14 21-21 25Z" fill="url(#juicy)" stroke="#ffb56a" stroke-width="1.6"/>
+  <path d="M7 14q0-7 8-8C14 9 9 9 7 14m22-5q7-7 11 1-5-3-11-1" fill="#fff1b2"/>
+  <ellipse transform="rotate(37 10 11)" cx="10" cy="11" rx="2.2" ry="4.3" fill="white" opacity=".8"/>
+ </symbol>
+ <symbol id="star" viewBox="0 0 48 46">
+  <path d="M21 4q3-6 6 0l5.1 10.8 11.1 1.1q5.7.9 1.6 5L36 29l2.3 11.2q1.1 5.3-4 3L24 37.6l-10.3 5.6q-5.1 2.3-4-3L12 29l-8.8-8.1q-4.1-4.1 1.6-5l11.1-1.1Z" fill="#ae4c05" stroke="#71310d" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M21 4q3-6 6 0l5 10 10.8 1.2q5 .5 1 4.6l-8.7 8.1 2 10.7q1 5-3.5 2.5L24 36l-9.6 5.1q-4.5 2.5-3.5-2.5l2-10.7-8.7-8.1q-4-4.1 1-4.6L16 14Z" fill="url(#honey)" stroke="#fff391" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="m24 5-4 13-12 1 10-3Z" fill="#fffee4"/>
+  <path d="m34 27-10-6 18-3Z" fill="#fff6a2" opacity=".52"/>
+ </symbol>
+ <symbol id="watch" viewBox="0 0 48 52">
+  <g stroke="#653205" stroke-width="2" stroke-linejoin="round">
+   <path fill="#f49519" d="M20 12V5h8v7zm15 5 6-8 5 5-6 7Z"/>
+   <rect x="16" y="1" width="16" height="7" rx="2" fill="url(#honey)"/>
+   <circle cx="24" cy="30" r="21" fill="#c7780a"/><circle cx="24" cy="28.4" r="20" fill="url(#honey)" stroke="#fff2a0"/>
+   <circle cx="24" cy="28.4" r="15" fill="#fff9d8"/>
+  </g>
+  <g stroke="#673713" stroke-width="3.3" stroke-linecap="round"><path d="M24 18v11l7 4"/></g>
+  <circle cx="24" cy="29" r="2.9" fill="#db3e10"/>
+  <path d="M10 21q2-6 10-8" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="tiles" viewBox="0 0 24 24"><g fill="currentColor"><rect x="2" y="2" rx="2.5" width="8.6" height="8.6"/><rect x="13.4" y="2" rx="2.5" width="8.6" height="8.6"/><rect x="2" y="13.4" rx="2.5" width="8.6" height="8.6"/><rect x="13.4" y="13.4" rx="2.5" width="8.6" height="8.6"/></g></symbol>
+ <symbol id="question" viewBox="0 0 24 24"><path d="M6.5 7C7 0 19 1 18 8c-.4 3.2-6 3.7-6 7" stroke-width="4" stroke-linecap="round" fill="none" stroke="currentColor"/><circle cx="12" cy="20" r="2.2" fill="currentColor"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="2" width="6" height="20" rx="2"/><rect x="14" y="2" width="6" height="20" rx="2"/></g></symbol>
+ <symbol id="volume" viewBox="0 0 24 24"><path d="M2 9a1 1 0 0 1 1-1h3l5-5q2-1 2 1v16q0 2-2 1l-5-5H3a1 1 0 0 1-1-1Z" fill="currentColor"/><path d="M16 8q3 4 0 8m3-11q6 7 0 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M2 9a1 1 0 0 1 1-1h3l5-5q2-1 2 1v16q0 2-2 1l-5-5H3a1 1 0 0 1-1-1Z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+ <symbol id="bulb" viewBox="0 0 32 34"><g stroke="#663209" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25c0-5-5.5-6-5.5-12.3a9.5 9.5 0 0 1 19 0C25.5 19 20 20 20 25Z" fill="#fffcad"/><path d="M12 24h8v4h-8Z" fill="white"/><path d="M14 31h4M3 5l2 2m-4 6h2m24-6 2-2m0 8h2M16 24v-8l-3-2m3 2 3-2" fill="none"/></g><path d="M10 12q1-5 6-5" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+ <symbol id="balance" viewBox="0 0 36 34">
+  <g transform="rotate(-19 18 18)" stroke="#5e2c0a" stroke-width="2.25" stroke-linejoin="round">
+   <path d="M3 12q2 16 15 16t15-16Z" fill="#f89c18"/><ellipse cx="18" cy="12" rx="15" ry="5.4" fill="#fff0a4"/>
+   <path d="M6 13q2-6 6-3 1-4 5-2 2-3 5 .4 5-2 7 4-10 6-23 .6" fill="#ffb125" stroke-width="1.5"/>
+   <path d="M9 20q3 4 8 4" stroke="#fff4b0" fill="none" stroke-linecap="round"/>
+  </g>
+ </symbol>
+ <symbol id="handset" viewBox="0 0 32 32"><g transform="rotate(18 16 16)" stroke="#713410" stroke-width="2.8"><rect x="7" y="2" width="18" height="28" rx="4" fill="#38afa5"/><path d="M14 25h4M13 5h6" stroke-linecap="round"/></g></symbol>
+ <symbol id="glass" viewBox="0 0 32 32"><path d="m19 19 9 9" stroke="#562804" stroke-width="7" stroke-linecap="round"/><path d="m20 19 8 8" stroke="#ca7223" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="13" r="10.7" fill="#8ce4d9" stroke="#542a09" stroke-width="3"/><path d="M7 13q1-6 6-6" stroke="white" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="10" rx="3" width="18" height="13" fill="currentColor"/><rect x="7" y="3" rx="5" width="10" height="14" stroke="currentColor" stroke-width="3" fill="none"/></symbol>
+<symbol id="sprig" viewBox="0 0 90 44">
+   <path d="M88 18Q55 41 14 21Q50 36 88 18Z M67 24Q77 23 78 5Q63 14 67 24 M59 27Q57 10 41 7Q43 22 59 27M45 27Q36 15 23 15Q28 25 45 27M72 26Q68 39 51 38Q57 30 72 26M46 30Q40 38 24 36Q33 29 46 30M21 23Q11 14 2 21Q11 29 21 23Z" fill="currentColor"/>
+   <circle cx="61" cy="10" r="3"/><circle cx="81" cy="28" r="3"/><circle cx="19" cy="32" r="2"/>
+ </symbol>
+ <symbol id="clock" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><circle cx="14" cy="14" r="11"/><path d="M14 7v7l5 3"/></g></symbol>
+ <symbol id="tap" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M11 18V8a2.4 2.4 0 0 1 4.8 0v7-2a2.3 2.3 0 0 1 4.6 0v3a2.2 2.2 0 0 1 4.4 0v2a2 2 0 0 1 4 0v3q0 6-4 9H14L5 19c-2-3 1-6 4-3Z"/><path d="M5.8 10a7.6 7.6 0 1 1 15-1"/></g></symbol>
+<symbol id="cup" viewBox="0 0 32 32"><g stroke="#673508" stroke-width="1.9" fill="url(#honey)" stroke-linejoin="round"><path d="M9 7H2q0 12 11 12M23 7h7q0 12-11 12" fill="none" stroke="#ffcf53" stroke-width="3"/><path d="M7 3h18q0 14-7 17v5h5v4H9v-4h5v-5Q7 18 7 3Z"/></g><path d="m16 6 1.5 3 3.5.6-2.5 2.5.5 3.5-3-1.6-3 1.6.5-3.5L11 9.6l3.5-.6Z" fill="#a35a0f"/></symbol>
+</defs>
+</svg>
+<main id="game" aria-label="Dhund Bhujia">
+  <div class="table" aria-hidden="true">
+    <canvas id="grain"></canvas><canvas id="rangoli"></canvas>
+    <i class="ingredient chilli"></i><i class="ingredient leaves"></i><i class="ingredient lime"></i>
+    <canvas id="spice" aria-hidden="true"></canvas>
+    <i class="ingredient leaves leaf2"></i>
+  </div>
+  <header>
+    <button id="levels" class="frame" title="Choose level" aria-label="Choose level"><svg aria-hidden="true"><use href="#tiles"/></svg><span id="level">Level 1</span></button>
+    <h1 class="brand"><svg aria-hidden="true"><use href="#sprig"/></svg><span>Dhund Bhujia</span><svg aria-hidden="true"><use href="#sprig"/></svg></h1>
+    <div class="row right">
+      <button class="round" id="sound" aria-label="Mute sound" title="Mute sound"><svg><use href="#volume"/></svg></button>
+      <button class="round" id="pauseBtn" title="Pause" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+    </div>
+  </header>
+  <button id="daily" class="frame" title="Daily world leaderboard">
+    <svg aria-hidden="true"><use href="#cup"/></svg><span>Daily ranks<small id="countdown" aria-label="Time until daily reset">--:--:--</small></span>
+  </button>
+  <section class="clue" aria-label="Your target">
+    <button id="example" title="See the sev up close">
+      <span class="prompt">Find this sev</span>
+      <canvas id="sample" width="420" height="320" role="img" aria-label="Sev piece to match"></canvas>
+      <span class="look"><svg aria-hidden="true"><use href="#glass"/></svg></span>
+    </button>
+    <div id="progress" aria-live="polite"><strong id="count">0 of 3</strong> <span>found</span></div>
+  </section>
+  <div class="dish">
+    <div id="bowl" tabindex="0" role="application" aria-label="Bowl of aloo bhujia. Swipe to sift, drag the rim to tilt, and tap an uncovered matching curl. Use arrow keys to move, hold S to sift and press Space to pick.">
+      <div class="lens"><div id="world">
+        <img class="base" src="assets/brass.webp" draggable="false" alt="">
+        <canvas class="backup" hidden></canvas>
+        <canvas class="scene"></canvas>
+        <div class="hint-ring" hidden></div>
+      </div>
+      </div><img class="rim" alt="" src="assets/brass.webp" draggable="false">
+      <div class="gleam"></div><div id="finger" hidden></div><div id="aim" hidden></div>
+    </div>
+    <div class="prep" role="status">Filling the bowl…</div>
+    <div id="effects" aria-hidden="true"></div>
+  </div>
+  <nav class="tools" aria-label="Hunt tools">
+    <button class="action" id="hint"><svg aria-hidden="true"><use href="#bulb"/></svg>Hint <span id="hints" hidden></span></button>
+    <button class="action white" id="phone" hidden title="Tilt with your phone"><svg aria-hidden="true"><use href="#handset"/></svg>Phone</button>
+    <button class="action white" id="zoom" aria-pressed="false"><svg aria-hidden="true"><use href="#glass"/></svg><span>Zoom</span></button>
+    <button class="action white" id="tilt" aria-pressed="false" title="Tilt the bowl"><svg aria-hidden="true"><use href="#balance"/></svg><span>Tilt</span></button>
+  </nav>
+  <div class="mobile-cue"><svg aria-hidden="true"><use href="#tap"/></svg><span>Tap a matching piece.</span></div>
+  <aside class="stats" aria-label="Round status">
+    <div class="score"><svg aria-hidden="true"><use href="#star"/></svg><b id="points">0</b> <span>points</span></div>
+    <div class="hearts row" hidden aria-label="3 lives"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></div>
+    <button class="timer" title="Change timer setting"><svg aria-hidden="true"><use href="#clock"/></svg><b id="time">No timer</b></button>
+  </aside>
+  <button class="frame" id="help" title="How to play" aria-label="How to play"><svg aria-hidden="true"><use href="#question"/></svg><span>How to play</span></button>
+  <div id="toast" role="status"></div>
+  <div id="announce" class="sr" aria-live="polite"></div>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<script type="module" src="game.js"></script>
+</body>
+</html>

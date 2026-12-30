@@ -1,0 +1,84 @@
+/* The daily leaderboard never takes space from the bowl. */
+.brand{font-size:clamp(34px,min(5.9dvh,4.35vw),73px)}
+#daily{position:absolute;z-index:4;top:6%;transform:translateY(-50%);right:calc(var(--pad) + 2 * var(--button) + 2.35em);line-height:1.05;font-size:clamp(16px,min(1.42vw,2.2dvh),23px);padding:0 .76em;gap:.43em}
+#daily svg{width:1.68em;height:1.68em}
+#daily small{font-size:.91em;letter-spacing:.03em;font-weight:900;color:#ffdc8b;display:block;font-variant-numeric:tabular-nums;margin-top:.15em}
+#daily.joined{border-color:#ffdf60}
+.daily h2{font-size:clamp(1.6rem,5.7vw,2rem)}
+dialog.daily{width:min(94vw,32rem)}
+.reset-line{background:#074a40;color:#fff6df;border-radius:.7rem;padding:.63rem .7rem;font-size:1.12rem}
+#rankTime{font-variant-numeric:tabular-nums;color:#ffdd80;font-weight:950}
+#rankContent p{font-size:1.04rem;font-weight:750}
+#rankContent .account{font-weight:950;color:#fffef0;background:#075649;padding:.65rem 1rem;border-radius:14px;min-height:49px;margin:.45rem auto}
+.myrank,.rank-links,.linkform{display:flex;gap:.65rem;align-items:center;justify-content:space-between}
+.myrank{margin:.8rem 0;font-size:1.03rem;text-align:left;color:#005146}
+.myrank strong{white-space:nowrap}
+.rank-links{justify-content:center;flex-wrap:wrap}
+.linkform input{min-height:48px;font:800 1.06rem Nunito,sans-serif;border:2px solid #13786c;border-radius:10px;width:55%;padding:0 .67rem}
+.notice{color:#7e2e09}
+.notice:empty{display:none}
+.privacy,.scoring{color:#563421}
+.leaders{font-size:1.02rem;width:100%;border-collapse:collapse;margin:.75rem auto;text-align:left}
+.leaders tr{border-bottom:1px solid #ac773b66}
+.leaders .mine{background:#ffe6a9;color:#034b42}
+.leaders th{color:#713511}
+.leaders th,.leaders td{padding:.53rem .28rem;overflow-wrap:anywhere}
+.leaders td:first-child{text-align:center;font-weight:950}
+.leaders td:last-child,.leaders th:last-child{text-align:right;font-weight:950}
+.result-rank button{display:inline-flex;gap:.4rem;align-items:center}
+.result-rank svg{width:1.5em;height:1.5em}
+#gsi{display:flex;justify-content:center;margin-top:.72rem}
+@media(max-aspect-ratio:6/5),(max-width:660px) and (min-height:540px){
+  .brand{font-size:clamp(20px,5.8vw,41px)}
+  .brand span{white-space:normal;max-width:5.6em;text-align:center;line-height:.94}
+  .stats{gap:.58em;font-size:clamp(16px,4.05vw,24px)}
+  #daily{top:auto;bottom:calc(var(--foot)*.5 - 2px);transform:translateY(50%);right:calc(var(--pad) + var(--button) + 3vw);font-size:clamp(15px,4.05vw,22px);height:max(44px,var(--button));border:none;background:none;box-shadow:none;padding:0;gap:.28em}
+  #help span{display:none}
+  #help{right:var(--pad)}
+  .stats:has(.hearts:not([hidden])) .timer svg,.stats:has(.hearts:not([hidden])) .timer:before{display:none}
+  .hearts{gap:0}
+  .hearts svg{font-size:1.08em}
+  #game:has(.hearts:not([hidden])) .stats{gap:.32em}
+}
+@media(max-width:368px) and (orientation:portrait){
+  #daily{right:calc(var(--pad) + var(--button) + 1.5vw)}
+  .stats{left:var(--pad);gap:.38em}
+  .stats .timer:before,.timer svg{display:none}
+  #game:has(.hearts:not([hidden])) #daily svg{display:none}
+  .score svg{font-size:1.07em}
+  .stats{font-size:15px}
+}
+@media(min-aspect-ratio:6/5) and (max-height:555px){
+  .brand{display:none}
+  #daily{height:44px;left:calc(50% - var(--side));right:auto;top:26.2%;transform:translate(-50%,-50%);border:none;box-shadow:none;gap:.16em;background:transparent;padding:0;font-size:clamp(14px,min(2.15vw,4.32dvh),20px)}
+  #daily svg{width:1.4em;height:1.4em}
+  .clue{top:57.5%}
+  .mobile-cue{top:89.5%;line-height:1.06}
+}
+@media(min-aspect-ratio:6/5) and (max-height:345px){
+  #daily{top:25.5%}
+  .clue{top:57%;font-size:14px}
+  #sample{height:15cqh}
+}
+@media(min-aspect-ratio:6/5) and (min-height:556px) and (max-width:1210px){
+  .brand svg{display:none}
+  .brand{font-size:min(4vw,5dvh)}
+  .brand{left:46%}
+  #daily{right:calc(var(--pad) + 2 * var(--button) + 2em);font-size:15px}
+}
+@media(max-height:344px) and (max-width:655px){#daily svg{display:none}.mobile-cue{font-size:13px}}
+@media(max-width:405px){dialog.daily .kicker{font-size:.91rem;letter-spacing:.025em}.leaders{font-size:.94rem}}
+
+
+@media(min-aspect-ratio:6/5) and (min-height:556px) and (max-width:825px){
+ #daily svg{display:none}
+ #daily{right:calc(var(--pad) + 2 * var(--button) + 1.65em);padding:0 .55em}
+ .brand{left:45%;font-size:3.6vw}
+}
+@media(max-height:380px) and (min-aspect-ratio:6/5){
+  #daily{height:40px}
+}
+@media(max-width:359px){
+  #daily{font-size:14px}
+}
+.reset-line small{display:block;font-size:.92rem;margin-top:.12rem;color:#ffefd1}
