@@ -15,9 +15,10 @@ export const levels = [
   ['spiral',6,43,1,.85,8], ['loop',6,40,1,.85,9], ['heart',7,45,1,.84,10]
 ].map(([shape,count,time,hints,scale,impostors],i)=>({shape,count,time:Math.round((time+48+count*6)/5)*5,hints,scale,impostors,index:i,
   // Calibrate the reference and real collision tube independently of length.
-  width:+(1.65-.53*i/11).toFixed(3),
-  brightness:+(.58+.27*i/11).toFixed(3),
-  reveal:+(.97-.75*i/11).toFixed(3)
+  // Meet the original late-round settings at level eight.
+  width:+(i<7 ? 1.42-.107*i/7 : 1.65-.53*i/11).toFixed(3),
+  brightness:+(i<7 ? .69+.062*i/7 : .58+.27*i/11).toFixed(3),
+  reveal:[.856,.806,.764,.733][i] ?? +(.97-.75*i/11).toFixed(3)
 }));
 
 export function random(seed) {

@@ -99,7 +99,7 @@ function updateCue(){
   else if(phone.enabled)text='Tilt your phone. Tap Auto to stop.';
   else if(target)text=ring.classList.contains('clear')?'Tap the sev inside the ring.':'Swipe inside the ring to uncover it.';
   else if(view.k>1)text='Drag the rim to look around.';
-  else if(l.index<3)text='Tap the dark '+words[l.shape]+'.';
+  else if(l.index===0)text='Tap the dark '+words[l.shape]+'.';
   else text='Swipe to sift. Tap the '+words[l.shape]+'.';
   if(cueText.textContent!==text)cueText.textContent=text;
 }

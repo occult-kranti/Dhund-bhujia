@@ -28,6 +28,11 @@ function settle(initial,[angle,...heights],level){
     }
   }
   const targets=pieces.filter(p=>p.kind==='target');
+  // Reuse the settled layouts for levels 5–7. Restore the radius of
+  // their original mold only while replaying the offline pour.
+  if(level.index>=4&&level.index<7){
+    for(const p of targets)p.radius=.875*Number((1.65-.53*level.index/11).toFixed(3));
+  }
   const move=(p,z)=>pose(p,p.x,p.y,z,p.rot.x,p.rot.y,p.rot.z,p.rot.w);
   for(const p of pieces){
     if(p.kind==='target')continue;
@@ -76,14 +81,14 @@ function measurements(rows){
 // the target locations in radians. Remaining values are insertion heights
 // in the original bowl, in target order. Preserve precision for Rapier.
 const recipe={
-  '1':[0,10.548111520961465,9.357188015003464,9.84210834385757],
-  '1-b':[0,9.05031488396157,9.09273179007638,9.323583304318039],
-  '2':[0,9.282915017384639,8.511176415348004,8.884773661528037],
-  '2-b':[0,10.184991162176019,8.424367384489324,9.609573517827343],
-  '3':[0,9.145247318522452,7.956206254311819,9.357267114503417,9.989870377836198],
-  '3-b':[0,8.657532112121048,9.181808291252834,9.656370435040044,8.301048904587779],
-  '4':[0,7.903560270877194,9.628042491850106,7.26962244066664,9.184880406310866],
-  '4-b':[0,9.19307960765479,9.702759406212301,7.561244082871796,8.317503568457132],
+  '1':[4.58,9.45843837721352,7.210552429590566,9.295053045806755],
+  '1-b':[4.58,9.540474358070403,8.013228320821995,9.28717624635482],
+  '2':[0,7.239502474203482,8.661233973352042,9.159475865936795],
+  '2-b':[1.718,8.760960146000285,7.255748917660169,8.918104388056705],
+  '3':[4.58,6.022603029641243,7.781953136614098,8.131200015299928,8.398508882756586],
+  '3-b':[0.52,6.904369653052838,9.82288422739982,9.702262876871814,7.891909340961142],
+  '4':[1.145,8.16423308396357,6.5166605346868165,8.269770582141899,7.621204667372156],
+  '4-b':[1.145,8.531777510322081,6.124931579626812,7.40192315393349,7.845484422041965],
   '5':[0,6.846905909930242,9.106063257485014,6.110718359369553,8.341344205312334],
   '5-b':[0,8.49707661259458,7.141847981923165,7.2559776948123655,8.436992723665742],
   '6':[0,9.42447552533533,7.326922755068887,7.023092112592876,7.585656490771422,6.8715678436107455],
@@ -114,7 +119,7 @@ for(const variant of ['','-b']){
     console.log(name,'visible',m.avg.toFixed(3),'crest cover',m.depth.toFixed(3),'height',m.z.toFixed(3));
     if(previous&&(previous.avg<=m.avg||previous.depth>=m.depth||previous.z<=m.z))
       throw Error('Non-monotonic progression at '+name);
-    if(Math.abs(m.avg-level.reveal)>.04||(level.index<3&&m.least<.65))
+    if(Math.abs(m.avg-level.reveal)>.04||(level.index===0&&(m.least<.5||m.least>.8))||(level.index===2&&m.least>=.5))
       throw Error('Exposure outside the expected range at '+name);
     previous=m;
     if(destination)writeFileSync(path.join(destination,name+'.json'),JSON.stringify(rows));

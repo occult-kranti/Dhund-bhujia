@@ -1,6 +1,6 @@
 # Dhund Bhujia
 
-[Play at Occult Kranti](https://occultkranti.com/dhundbhujia/) · [Android APK](https://github.com/occult-kranti/Dhund-bhujia/raw/refs/heads/main/releases/Dhund-Bhujia.apk) · [SHA-256](releases/Dhund-Bhujia.sha256)
+[Play at Occult Kranti](https://occultkranti.com/dhundbhujia/) · [GitHub Pages](https://occult-kranti.github.io/Dhund-bhujia/) · [Android APK 1.0.1](https://github.com/occult-kranti/Dhund-bhujia/raw/refs/heads/main/releases/Dhund-Bhujia.apk) · [SHA-256](releases/Dhund-Bhujia.sha256)
 
 Find the matching sev among hundreds of individual potato bhujia strands. Tap a match, swipe a channel through the pile, hold a strand to move it or drag the brass rim to tilt. Zoom and hints help with the later bowls. Tap the reference card for a larger view.
 
@@ -8,7 +8,7 @@ Find the matching sev among hundreds of individual potato bhujia strands. Tap a 
 
 ## Playing
 
-12 levels have two physical pours each. The first three levels allow immediate picking. Later levels gradually narrow, lighten and cover the targets. On average about 97% of the target centerline shows on level 1 and about 22% on level 12. The game starts without a timer and with unlimited attempts. For the timed challenge, tap the clock or pause button and turn on the timer. Misses cost hearts from level 4 in timed mode.
+12 levels have two physical pours each. All three curls in level 1 can be picked immediately, including a partly hidden one. In level 2 you may need to swipe. Level 3 introduces a buried spiral. Each successive level narrows, lightens and covers the targets a little more. On average about 86% of the target centerline shows on level 1 and about 22% on level 12. The game starts without a timer and with unlimited attempts. For the timed challenge, tap the clock or pause button and turn on the timer. Misses cost hearts from level 4 in timed mode.
 
 Use the arrow keys to move and Space to pick. Hold S to sift. H hints, Z zooms, T toggles tilt and P pauses. The optional phone controls need a device with a motion sensor and permission.
 

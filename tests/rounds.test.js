@@ -12,7 +12,7 @@ const surface=new Surface(416);
 test('the thicker, darker sev approaches the ordinary bhujia with every level, including its collision shape',()=>{
  const heap=new Heap();
  try{
-  assert.deepEqual([levels[0].width,levels[0].brightness],[1.65,.58]);
+  assert.deepEqual([levels[0].width,levels[0].brightness],[1.42,.69]);
   assert.deepEqual([levels.at(-1).width,levels.at(-1).brightness],[1.12,.85]);
   for(const l of levels){
    const previous=levels[l.index-1];
@@ -80,17 +80,20 @@ test('as more bhujia covers the sev, less can be seen or tapped on phone and des
     const q=p.line.find(q=>view.at(q.x,q.y)===p.index)??p;
     const match=locate(parts,view,q.x,q.y,1).match;
     assert.equal(match===p,fraction>=.5,'tap eligibility in bowl '+name);
-    if(l.index===0)assert.ok(fraction>.8,'intro target in bowl '+name);
+    if(l.index===0)assert.ok(fraction>=.5,'intro target in bowl '+name);
     return fraction;
    });
    const average=visible.reduce((a,b)=>a+b)/visible.length;
-   assert.ok(Math.abs(average-l.reveal)<.1,'bowl '+name+' exposure '+average);
+   if(l.index===0)assert.ok(average>=.81&&average<=.9&&Math.min(...visible)<.8,'first search in bowl '+name);
+   if(l.index===1)assert.ok(Math.min(...visible)<.68,'partly buried hook in bowl '+name);
+   if(l.index===2)assert.ok(Math.min(...visible)<.5,'buried spiral in bowl '+name);
+   assert.ok(Math.abs(average-l.reveal)<.06,'bowl '+name+' exposure '+average);
    assert.ok(average<previousExposure,'exposure progression '+size+' bowl '+name);
    previousExposure=average;
   }
  }
  for(let i=1;i<levels.length;i++)assert.ok(depth[i]>depth[i-1],'physical cover '+depth);
- assert.ok(depth[0]<.2&&depth.at(-1)>1.5,'physical cover '+depth);
+ assert.ok(depth[0]>.1&&depth[0]<.4&&depth.at(-1)>1.5,'physical cover '+depth);
 });
 test('swipe changes coverage, hidden picks are blocked, exposed targets collect and nearby bodies settle',()=>{
  const parts=unpack(data(8),0);
