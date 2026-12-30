@@ -22,7 +22,7 @@ This is a casual leaderboard. The server enforces score bounds and replay limits
 
 - `dist/` contains the complete offline game. Three.js and Rapier are bundled with their licenses. Run `python3 -m http.server 8080 --directory dist` for local play. A local origin can play without access to production rankings.
 - `tools/godot/` contains the editable Godot 4.8 material studio. Run `godot --path tools/godot` for controls or `godot --headless --path tools/godot -- --bake` to bake the WebGL texture.
-- `node tools/progression.mjs` measures actual coverage in both pours of every level.
+- `node tools/progression.mjs` measures actual coverage in both pours of every level. Run `node tests/solve-bowls.mjs` to collect all 112 targets. The simulation knows their positions and still has to uncover each one with physical swipes before picking it.
 - `worker/` contains the leaderboard service and the real game route plus a standalone Worker build. Run `node worker/build.mjs` to generate `build/index.js`. The hosted game uses a D1 binding named DB and the migration under `drizzle/`. When using a separate domain, configure your own game URL and allowed origins in the client and server.
 - `android/` contains the Android app, resource compiler, build instructions and tests. [Build instructions](android/README.md). Requires Android 8 or newer with an updated WebView. The release build has an offline copy of the game and requests internet access for rankings.
 - `docs/index.html` is the Pages launch page. It links directly to the hosted game.

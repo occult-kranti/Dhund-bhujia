@@ -12,8 +12,16 @@ adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 0
-adb shell svc wifi disable
-adb shell svc data disable
+# The framework reports boot complete before the telephony service on some images.
+# Flight mode and Wi-Fi shutdown keep this smoke check independent of telephony.
+for attempt in {1..12}; do
+  if adb shell cmd connectivity airplane-mode enable && adb shell svc wifi disable &&
+    [[ "$(adb shell settings get global airplane_mode_on | tr -d '\r')" == 1 ]]; then break; fi
+  sleep 3
+done
+[[ "$(adb shell settings get global airplane_mode_on | tr -d '\r')" == 1 ]]
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
 adb install -r releases/Dhund-Bhujia.apk
 adb shell dumpsys package "$pkg" | grep -E 'versionName|versionCode'
 adb shell am start -W -n "$pkg/.GameActivity"
@@ -24,7 +32,7 @@ capture() {
   for attempt in {1..8}; do
     sleep 2
     adb shell rm -f /sdcard/ui.xml
-    adb shell uiautomator dump /sdcard/ui.xml || continue
+    timeout 25 adb shell uiautomator dump /sdcard/ui.xml || continue
     adb exec-out cat /sdcard/ui.xml > "$out/$name.xml" || continue
     if grep -iq "$expected" "$out/$name.xml" && ! grep -qi 'Filling the bowl' "$out/$name.xml"; then
       verified=1
@@ -42,7 +50,7 @@ capture() {
   fi
   echo "Confirmed $name ($expected)"
 }
-sleep 12
+sleep 30
 capture portrait 'Tap the dark curls'
 dimensions() {
   node -e "const b=require('node:fs').readFileSync(process.argv[1]);console.log(b.readUInt32BE(16),b.readUInt32BE(20))" "$1"
@@ -50,6 +58,32 @@ dimensions() {
 read -r pw ph <<< "$(dimensions "$out/portrait.png")"
 echo "Portrait $pw x $ph"
 ((pw < ph))
+# Tap the actual visible Android accessibility bounds for each control.
+press_button() {
+  local xy
+  xy=$(python3 - "$out/$1.xml" "$2" <<'PYBUTTON'
+import sys, xml.etree.ElementTree as ET, re
+for node in ET.parse(sys.argv[1]).iter('node'):
+    if sys.argv[2] in (node.get("text"),node.get("content-desc")):
+        left,top,right,bottom=map(int,re.findall(r'-?\d+',node.get("bounds")))
+        print((left+right)//2,(top+bottom)//2)
+        break
+else:
+    sys.exit("Control missing: "+sys.argv[2])
+PYBUTTON
+)
+  echo "Tapping $2 at $xy"
+  adb shell input tap $xy
+}
+# Exercise dialogs while the portrait layout has room for all controls.
+press_button portrait Pause
+capture paused 'Resume'
+press_button paused 'How to play'
+capture help 'Match the shape'
+press_button help 'Close'
+capture menu 'Resume'
+press_button menu 'Resume'
+capture resumed 'Tap the dark curls'
 # Use the active screen dimensions to sweep across the food.
 read -r w h <<< "$(adb shell wm size | tail -1 | grep -oE '[0-9]+x[0-9]+' | tr 'x' ' ')"
 adb shell input swipe $((w*3/10)) $((h/2)) $((w*7/10)) $((h/2)) 660
@@ -70,34 +104,10 @@ fi
 echo "Landscape $lw x $lh"
 ((lw > lh))
 grep -q "Tap the dark curls" "$out/landscape.xml"
-# Tap the actual visible Android accessibility bounds for each control.
-press_button() {
-  local xy
-  xy=$(python3 - "$out/$1.xml" "$2" <<'PYBUTTON'
-import sys, xml.etree.ElementTree as ET, re
-for node in ET.parse(sys.argv[1]).iter('node'):
-    if sys.argv[2] in (node.get("text"),node.get("content-desc")):
-        left,top,right,bottom=map(int,re.findall(r'-?\d+',node.get("bounds")))
-        print((left+right)//2,(top+bottom)//2)
-        break
-else:
-    sys.exit("Control missing: "+sys.argv[2])
-PYBUTTON
-)
-  adb shell input tap $xy
-}
 press_button landscape Hint
 sleep 3
 capture hint 'inside the ring'
 grep -qi 'inside the ring' "$out/hint.xml"
-press_button hint Pause
-sleep 2
-capture paused 'Resume'
-grep -q 'Resume' "$out/paused.xml"
-press_button paused 'How to play'
-sleep 2
-capture help 'How to play'
-grep -qi 'Match the shape' "$out/help.xml"
 adb logcat -d -b crash > "$out/crashes.txt"
 if grep -q "$pkg" "$out/crashes.txt"; then exit 1; fi
 adb shell am force-stop "$pkg"
