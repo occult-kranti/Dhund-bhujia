@@ -30,9 +30,11 @@ This is a casual leaderboard. The server enforces score bounds and replay limits
 
 ## Screens
 
-[Launch page](screenshots/Website.jpg) · [Mobile website](screenshots/Mobile-Website.jpg) · [Portrait gameplay](screenshots/Dhund-Bhujia-Mobile.jpg) · [World leaderboard](screenshots/Dhund-Bhujia-Ranks.jpg) · [Website directory](screenshots/Dhund-Bhujia-Directory.jpg)
+[Launch page](screenshots/Website.jpg) · [Mobile website](screenshots/Mobile-Website.jpg) · [Mobile browser](screenshots/Dhund-Bhujia-Mobile.jpg) · [World leaderboard](screenshots/Dhund-Bhujia-Ranks.jpg) · [Website directory](screenshots/Dhund-Bhujia-Directory.jpg)
 
-The portrait screenshot is from a phone-sized browser viewport. The signed package was checked for asset integrity, signatures and Android activity routing. Real phone testing is still recommended before distribution through a store.
+The mobile browser capture shows level 2 at 412 × 885. The Android images below come from the signed release running offline on an Android 15 emulator. The launch page links straight to the public game. Real phone testing is still recommended for sensor tilt, touch latency and thermal performance before distribution through a store.
+
+[Android before swiping](screenshots/Dhund-Bhujia-Android-Portrait.png) · [After swiping](screenshots/Dhund-Bhujia-Android-Swipe.png) · [Landscape hint](screenshots/Dhund-Bhujia-Android-Landscape.png)
 
 
 ## Rebuilding the levels

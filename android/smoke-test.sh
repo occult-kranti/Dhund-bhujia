@@ -12,8 +12,16 @@ adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 0
-adb shell svc wifi disable
-adb shell svc data disable
+# The framework reports boot complete before the telephony service on some images.
+# Flight mode and Wi-Fi shutdown keep this smoke check independent of telephony.
+for attempt in {1..12}; do
+  if adb shell cmd connectivity airplane-mode enable && adb shell svc wifi disable &&
+    [[ "$(adb shell settings get global airplane_mode_on | tr -d '\r')" == 1 ]]; then break; fi
+  sleep 3
+done
+[[ "$(adb shell settings get global airplane_mode_on | tr -d '\r')" == 1 ]]
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
 adb install -r releases/Dhund-Bhujia.apk
 adb shell dumpsys package "$pkg" | grep -E 'versionName|versionCode'
 adb shell am start -W -n "$pkg/.GameActivity"
@@ -84,19 +92,25 @@ else:
     sys.exit("Control missing: "+sys.argv[2])
 PYBUTTON
 )
+  echo "Tapping $2 at $xy"
   adb shell input tap $xy
 }
 press_button landscape Hint
 sleep 3
 capture hint 'inside the ring'
 grep -qi 'inside the ring' "$out/hint.xml"
-press_button hint Pause
+# Return to portrait for the menu so its bottom actions are all on screen.
+adb shell wm size reset
+adb shell wm user-rotation lock 0
+sleep 6
+capture controls 'inside the ring'
+press_button controls Pause
 sleep 2
-capture paused 'Resume'
+capture paused 'Paused'
 grep -q 'Resume' "$out/paused.xml"
 press_button paused 'How to play'
 sleep 2
-capture help 'How to play'
+capture help 'Match the shape'
 grep -qi 'Match the shape' "$out/help.xml"
 adb logcat -d -b crash > "$out/crashes.txt"
 if grep -q "$pkg" "$out/crashes.txt"; then exit 1; fi
